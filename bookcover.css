@@ -1,0 +1,96 @@
+
+@font-face {
+    font-family: "Fern Variable";
+    src: url("fonts/FernVariable.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+}
+
+
+:root {
+    --paper: #f1f1f1;       /* cover background */
+    --ink: #0a0a0a;         /* text and commas */
+    --comma-size: 150px;
+    --comma-gap: 110px;     /* width of the slot each comma sits in */
+    --comma-turn: -90deg;   /* how far each comma is turned */
+    --drift: 7s;            /* time for the commas to move half the row */
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #2a2a2a;
+}
+
+/* -- The cover -- */
+.square {
+    position: relative;
+    width: 450px;
+    height: 600px;
+    box-sizing: border-box;
+    padding: 0 36px 40px;
+    display: grid;
+    align-content: end;                 /* puts the author name at the bottom */
+    overflow: hidden;                   /* commas disappear at the cover's edge */
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Fern Variable", Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-variation-settings: "opsz" 12; /* inherited by everything inside */
+    outline-offset: 6px;
+}
+
+.square p { margin: 0; }
+
+.author {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+/* ---------- Commas ---------- */
+/* One row of 10 commas, centred vertically. The animation slides it left */
+.track {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    display: flex;
+    width: max-content;
+    animation: drift var(--drift) linear infinite paused;   /* paused until hover */
+}
+
+.track span {
+    width: var(--comma-gap);
+    text-align: center;
+    font-size: var(--comma-size);
+    line-height: 1;
+    rotate: var(--comma-turn);          /* only the glyph turns, the slot stays upright */
+}
+
+/* Run only while the cover is hovered or keyboard-focused */
+.square:is(:hover, :focus-visible) .track { animation-play-state: running; }
+
+@keyframes drift {
+    to { transform: translateX(-50%); }
+}
+
+/* Fix 1 8 4 */
+/* writing-mode turns the text sideways, and rotating 180deg makes it read
+   bottom to top (1 lowest, 4 highest) */
+.digits {
+    position: absolute;
+    left: 36px;
+    top: 43%;
+    translate: 0 -50%;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 24px;
+    letter-spacing: 0.9em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+}
